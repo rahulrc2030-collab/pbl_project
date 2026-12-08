@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monuments of India</title>
+<h1>Choose a monument</h1>
+<form>
+  <select name="state">
+    <option value="">All states</option>
+    {% for s in states %}
+      <option {% if s == chosen %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+  <button>Show</button>
+</form>
+<ul>
+  {% for m in monuments %}
+    <li>
+      <b>{{ m.name }}</b>, {{ m.state }}<br>
+      {% if m.image %}
+        <img src="{{ m.image }}" alt="{{ m.name }}" loading="lazy" style="max-width:100%;width:320px">
+      {% else %}
+        No photo found
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
+<p>Photos mainly from Wikimedia Commons.</p>
